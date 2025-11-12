@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>タスク管理アプリ</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 タスク管理</h1>
+            <p class="subtitle">あなたのタスクを効率的に管理</p>
+        </header>
+
+        <div class="task-form-container">
+            <form id="taskForm" class="task-form">
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="taskTitle" 
+                        placeholder="タスクのタイトルを入力..." 
+                        required
+                        class="input-field"
+                    >
+                </div>
+                <div class="form-group">
+                    <textarea 
+                        id="taskDescription" 
+                        placeholder="詳細を入力（任意）..." 
+                        class="input-field textarea-field"
+                        rows="3"
+                    ></textarea>
+                </div>
+                <div class="form-group form-row">
+                    <select id="taskPriority" class="input-field select-field">
+                        <option value="low">低優先度</option>
+                        <option value="medium" selected>中優先度</option>
+                        <option value="high">高優先度</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">
+                        <span>追加</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">すべて</button>
+            <button class="filter-btn" data-filter="active">未完了</button>
+            <button class="filter-btn" data-filter="completed">完了済み</button>
+        </div>
+
+        <div id="taskList" class="task-list">
+            <div class="loading">読み込み中...</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+
